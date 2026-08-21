@@ -1,0 +1,2 @@
+export function waveform(carrier, shift, t, noise=0) { return Array.from({length: 90}, (_,i) => ({x:i, y: Math.sin(i*.38)+.45*Math.sin(i*.38*(1+shift/carrier)+t*2)+noise/900*(Math.sin(i*12.1+t)*2-1)})); }
+export function spectrum(carrier, shift, noise) { return Array.from({length: 46},(_,i)=>{ const f=19000+i*70; const peak=Math.exp(-Math.pow((f-carrier)/85,2))*86; const reflection=Math.exp(-Math.pow((f-(carrier+shift))/105,2))*55; return {f, v:Math.max(2, peak+reflection+noise*.15*(.3+Math.abs(Math.sin(i*9.2)))).toFixed(1)}; }); }

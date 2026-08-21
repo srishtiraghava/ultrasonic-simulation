@@ -1,0 +1,1 @@
+import Card from './Card.jsx';export default function EventLog({events,clear}){return <Card title="Event log"><div className="events">{events.map((e,i)=><p key={i}><time>{e.time}</time><b>{e.type}</b><span>{e.detail}</span></p>)}</div><button className="ghost" onClick={clear}>CLEAR LOG</button></Card>}

@@ -1,0 +1,1 @@
+export default function Card({title,children,className=''}){return <section className={'card '+className}><h2>{title}<small>SIMULATED</small></h2>{children}</section>}
